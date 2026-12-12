@@ -168,7 +168,8 @@ function addWeek(weeks: string): string {
 }
 
 export function formatMoney(n: number): string {
-  return `${n.toLocaleString('en-US')}`;
+  // Built by concatenation: a template literal starting with "$$" is easy to mangle in tooling.
+  return '$' + n.toLocaleString('en-US');
 }
 
 // Maps a card's fixed slot (0 = site type, 1 = page count, 2..5) to its

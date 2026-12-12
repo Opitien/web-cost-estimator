@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   calculateEstimate,
+  formatMoney,
   defaultAnswers,
   questionIndex,
   type Answers,
@@ -201,5 +202,20 @@ describe('calculateEstimate', () => {
     // breakdown sums to the exact total, which then gets rounded to the range
     expect(e.total).toBe(e.breakdown.reduce((s, b) => s + b.amount, 0));
     expect(e.low).toBe(Math.round(e.total / 50) * 50);
+  });
+});
+
+describe('formatMoney', () => {
+  it('shows a leading dollar sign and thousands separators', () => {
+    expect(formatMoney(1500)).toBe('$1,500');
+    expect(formatMoney(950)).toBe('$950');
+    expect(formatMoney(12345)).toBe('$12,345');
+  });
+
+  it('formats an estimate range and a breakdown amount with a dollar sign', () => {
+    const e = calculateEstimate(multi({ pageCount: 5, timeline: 'standard' }));
+    expect(e).not.toBeNull();
+    expect(formatMoney(e!.low).startsWith('$')).toBe(true);
+    expect(formatMoney(e!.breakdown[0].amount).startsWith('$')).toBe(true);
   });
 });

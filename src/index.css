@@ -1,0 +1,32 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    @apply bg-cream text-ink font-sans;
+  }
+
+  ::selection {
+    @apply bg-accent/20;
+  }
+}
+
+@layer utilities {
+  .font-num {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .small-label {
+    @apply text-[12px] uppercase tracking-[0.14em];
+    color: rgba(20, 17, 15, 0.55);
+  }
+
+  .bg-forest .small-label {
+    color: rgba(250, 247, 240, 0.6);
+  }
+}
